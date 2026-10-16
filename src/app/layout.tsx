@@ -12,6 +12,7 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://sridharj.netlify.app"),
   title: "Sridhar J | MERN Stack Developer Portfolio",
   description: "Welcome to the portfolio of Sridhar J, a passionate MERN Stack Developer specializing in Next.js, TypeScript, and modern web applications.",
   openGraph: {
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     siteName: "Sridhar J Portfolio",
     images: [
       {
-        url: "/profile.jpeg",
+        url: "/profile.jpg",
         width: 1200,
         height: 630,
         alt: "Sridhar J Developer Portfolio Preview",
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Sridhar J | MERN Stack Developer Portfolio",
     description: "Welcome to the portfolio of Sridhar J, a passionate MERN Stack Developer specializing in Next.js, TypeScript, and modern web applications.",
-    images: ["/profile.jpeg"],
+    images: ["/profile.jpg"],
   },
   icons: {
     icon: "/favicon.png",
@@ -47,7 +48,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${outfit.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${outfit.variable} h-full antialiased scroll-smooth`} suppressHydrationWarning>
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
         <Navbar />
         <main className="flex-grow flex flex-col">{children}</main>

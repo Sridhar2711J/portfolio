@@ -1,33 +1,18 @@
 "use client";
 
-import { usePortfolioData } from "@/hooks/usePortfolioData";
+import { PortfolioData } from "@/hooks/usePortfolioData";
 import { FolderGit2, ExternalLink } from "lucide-react";
 import { Github } from "@/components/SocialIcons";
 
-export default function Projects() {
-  const { data, loading, error } = usePortfolioData();
+interface ProjectsSectionProps {
+  data: PortfolioData;
+}
 
-  if (loading) {
-    return (
-      <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
-      </div>
-    );
-  }
-
-  if (error || !data) {
-    return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 text-center px-4">
-        <h2 className="text-2xl font-bold text-red-500">Error Loading Data</h2>
-        <p className="text-accent-gray">Please try reloading the page.</p>
-      </div>
-    );
-  }
-
+export default function ProjectsSection({ data }: ProjectsSectionProps) {
   const { projects } = data;
 
   return (
-    <div className="relative min-h-screen py-16 sm:py-24">
+    <section id="projects" className="relative scroll-mt-20 py-20 lg:py-28 bg-[#fbfcfd] border-t border-card-border overflow-hidden">
       {/* Background Decor */}
       <div className="absolute top-1/4 right-0 -z-10 h-[300px] w-[300px] rounded-full bg-primary/5 blur-3xl"></div>
 
@@ -50,11 +35,11 @@ export default function Projects() {
         {/* Projects Grid */}
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, index) => {
-            const delayClass = `delay-${(index + 1) * 100}`;
+            const delayClass = `delay-${((index % 6) + 1) * 100}`;
             return (
               <div
                 key={project.id}
-                className={`group flex flex-col justify-between rounded-3xl border border-card-border bg-[#f8fafc] p-6 shadow-sm hover:shadow-lg transition-all duration-300 animate-scale-in ${delayClass}`}
+                className={`group flex flex-col justify-between rounded-3xl border border-card-border bg-white p-6 sm:p-7 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 animate-scale-in ${delayClass}`}
               >
                 <div>
                   {/* Project Header */}
@@ -68,7 +53,7 @@ export default function Projects() {
                           href={project.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="hover:text-primary transition-colors"
+                          className="hover:text-primary transition-colors p-1"
                           aria-label="GitHub link"
                         >
                           <Github className="h-5 w-5" />
@@ -79,7 +64,7 @@ export default function Projects() {
                           href={project.live}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="hover:text-primary transition-colors"
+                          className="hover:text-primary transition-colors p-1"
                           aria-label="Live demo link"
                         >
                           <ExternalLink className="h-5 w-5" />
@@ -102,7 +87,7 @@ export default function Projects() {
                   {project.tech && project.tech.map((tag, idx) => (
                     <span
                       key={idx}
-                      className="inline-flex items-center rounded-full bg-primary-light px-2.5 py-1 text-2xs font-semibold text-primary dark:bg-primary/10"
+                      className="inline-flex items-center rounded-full bg-primary-light px-2.5 py-1 text-2xs font-semibold text-primary"
                     >
                       {tag}
                     </span>
@@ -114,6 +99,6 @@ export default function Projects() {
         </div>
 
       </div>
-    </div>
+    </section>
   );
 }

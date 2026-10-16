@@ -3,11 +3,11 @@
     "name": "Sridhar J",
     "title": "MERN Stack Developer",
     "tagline": "MERN Stack Developer | Next.js & TypeScript Enthusiast | Building modern, scalable web applications",
-    "bio": "I am a motivated Computer Science Engineer and MERN Stack Developer with expertise in Next.js and TypeScript. Currently working as a React Developer at Jayam Web Solutions, I have hands-on experience in designing and developing scalable, high-performance web applications. I specialize in full-stack development, database management, and modern web technologies. Strong understanding of clean coding practices, SDLC, and performance optimization.",
+    "bio": "I am a motivated Computer Science Engineer and MERN Stack Developer with expertise in Next.js and TypeScript. With professional experience as a React Developer at Jayam Web Solutions, I have hands-on experience in designing and developing scalable, high-performance web applications. I specialize in full-stack development, database management, and modern web technologies. Strong understanding of clean coding practices, SDLC, and performance optimization.",
     "email": "jayaramansridhar27@gmail.com",
     "phone": "+91 9655367838",
     "location": "Chennai, Tamil Nadu, India",
-    "availability": "Available after 15 days (Notice Period)",
+    "availability": "Available Immediately",
     "socials": {
       "github": "https://github.com/Sridhar2711J",
       "linkedin": "https://linkedin.com/in/sridhar-jayaraman",
@@ -19,7 +19,7 @@
     "highlightText": "to Sridhar J's Portfolio",
     "subText": "MERN Stack Developer with expertise in Next.js & TypeScript | Building scalable, modern web applications",
     "ctaText": "Know About Me",
-    "ctaUrl": "/about",
+    "ctaUrl": "#about",
     "floatingBadges": [
       { "name": "React.js", "icon": "react" },
       { "name": "Next.js", "icon": "nextjs" },
@@ -31,11 +31,11 @@
   "about": {
     "heading": "About Me",
     "subheading": "Passionate about building reliable, scalable web applications",
-    "description": "I am a Computer Science Engineer and MERN Stack Developer at Jayam Web Solutions with expertise in full-stack web development. I focus on writing clean, efficient, and testable code while following best practices in SDLC. With strong hands-on experience in React.js, Next.js, Node.js, Express.js, TypeScript, and databases (MySQL, MongoDB), I build complete end-to-end solutions that are performant, scalable, and user-friendly. I specialize in designing high-performance web applications and optimizing performance across the full software development lifecycle. I'm passionate about problem-solving, continuous learning, and enhancing user experiences through modern technology.",
+    "description": "I am a Computer Science Engineer and MERN Stack Developer with professional experience at Jayam Web Solutions and expertise in full-stack web development. I focus on writing clean, efficient, and testable code while following best practices in SDLC. With strong hands-on experience in React.js, Next.js, Node.js, Express.js, TypeScript, and databases (MySQL, MongoDB), I build complete end-to-end solutions that are performant, scalable, and user-friendly. I specialize in designing high-performance web applications and optimizing performance across the full software development lifecycle. I'm passionate about problem-solving, continuous learning, and enhancing user experiences through modern technology.",
     "stats": [
       { "label": "Projects Completed", "value": "11" },
       { "label": "Skills Mastered", "value": "10+" },
-      { "label": "Years in Development", "value": "1" }
+      { "label": "Years in Development", "value": "1+" }
     ]
   },
   "skills": [
@@ -60,7 +60,7 @@
         "id": "exp-1",
         "role": "MERN Stack Developer",
         "company": "Jayam Web Solutions Pvt Ltd",
-        "duration": "Sep 2025 - Present",
+        "duration": "Sep 2025 - Oct 2026",
         "description": "Designed and developed high-performance web applications using React.js, Next.js, TypeScript, JavaScript, Node.js, and Express.js. Wrote clean, efficient, and testable code, integrated RESTful APIs, optimized performance and stability, supported software releases, and collaborated through code reviews to deliver scalable, high-quality solutions."
       }
     ],
@@ -283,7 +283,9 @@
   "contact": {
     "email": "jayaramansridhar27@gmail.com",
     "phone": "+91 9655367838",
-    "address": "Kallakurichi, Tamil Nadu, India",
+    "currentLocation": "Chennai, Tamil Nadu, India",
+    "permanentAddress": "Kallakurichi, Tamil Nadu, India",
+    "address": "Chennai, Tamil Nadu, India",
     "socials": {
       "github": "https://github.com/Sridhar2711J",
       "linkedin": "https://linkedin.com/in/sridhar-jayaraman",

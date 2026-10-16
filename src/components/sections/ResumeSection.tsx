@@ -1,35 +1,30 @@
 "use client";
 
-import { usePortfolioData } from "@/hooks/usePortfolioData";
-import { Briefcase, GraduationCap, Calendar, Award } from "lucide-react";
+import { PortfolioData } from "@/hooks/usePortfolioData";
+import { Briefcase, GraduationCap, Calendar, Download } from "lucide-react";
 
-export default function Resume() {
-  const { data, loading, error } = usePortfolioData();
+interface ResumeSectionProps {
+  data: PortfolioData;
+  onDownloadResume?: () => void;
+  isDownloading?: boolean;
+}
 
-  if (loading) {
-    return (
-      <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
-      </div>
-    );
-  }
-
-  if (error || !data) {
-    return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 text-center px-4">
-        <h2 className="text-2xl font-bold text-red-500">Error Loading Data</h2>
-        <p className="text-accent-gray">Please try reloading the page.</p>
-      </div>
-    );
-  }
-
+export default function ResumeSection({
+  data,
+  onDownloadResume,
+  isDownloading,
+}: ResumeSectionProps) {
   const { resume } = data;
 
-  const renderTimelineItem = (item: any, type: "work" | "edu", index: number = 0) => {
+  const renderTimelineItem = (
+    item: { id: string; role?: string; degree?: string; company?: string; institution?: string; duration: string; description: string },
+    type: "work" | "edu",
+    index: number = 0
+  ) => {
     const Icon = type === "work" ? Briefcase : GraduationCap;
     const title = item.role || item.degree;
     const organization = item.company || item.institution;
-    const delayClass = `delay-${(index + 1) * 150}`;
+    const delayClass = `delay-${((index % 4) + 1) * 150}`;
 
     return (
       <div key={item.id} className={`relative pl-8 pb-10 last:pb-0 animate-fade-in-up ${delayClass}`}>
@@ -44,7 +39,7 @@ export default function Resume() {
         {/* Content Box */}
         <div className="rounded-3xl border border-card-border bg-[#f8fafc] p-6 shadow-sm hover:shadow-md transition-all duration-300">
           <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-light px-3 py-1 text-xs font-semibold text-primary dark:bg-primary/10">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-light px-3 py-1 text-xs font-semibold text-primary">
               <Calendar className="h-3.5 w-3.5" />
               {item.duration}
             </span>
@@ -60,7 +55,7 @@ export default function Resume() {
   };
 
   return (
-    <div className="relative min-h-screen py-16 sm:py-24">
+    <section id="resume" className="relative scroll-mt-20 py-20 lg:py-28 overflow-hidden">
       {/* Background Decor */}
       <div className="absolute top-1/3 left-0 -z-10 h-[300px] w-[300px] rounded-full bg-primary/5 blur-3xl"></div>
 
@@ -130,7 +125,23 @@ export default function Resume() {
           </div>
 
         </div>
+
+        {/* Download CV CTA */}
+        {onDownloadResume && (
+          <div className="mt-16 text-center">
+            <button
+              type="button"
+              onClick={onDownloadResume}
+              disabled={isDownloading}
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary/20 hover:bg-primary-hover hover:shadow-primary/30 transition-all duration-300 disabled:opacity-50 cursor-pointer"
+            >
+              <Download className="h-4 w-4" />
+              {isDownloading ? "Downloading Resume..." : "Download Complete Resume (PDF)"}
+            </button>
+          </div>
+        )}
+
       </div>
-    </div>
+    </section>
   );
 }

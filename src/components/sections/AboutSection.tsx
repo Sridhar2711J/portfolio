@@ -1,29 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { usePortfolioData } from "@/hooks/usePortfolioData";
+import { PortfolioData } from "@/hooks/usePortfolioData";
 import { Mail, Phone, MapPin, Calendar, User, Briefcase } from "lucide-react";
 
-export default function About() {
-  const { data, loading, error } = usePortfolioData();
+interface AboutSectionProps {
+  data: PortfolioData;
+}
 
-  if (loading) {
-    return (
-      <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
-      </div>
-    );
-  }
-
-  if (error || !data) {
-    return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 text-center px-4">
-        <h2 className="text-2xl font-bold text-red-500">Error Loading Data</h2>
-        <p className="text-accent-gray">Please try reloading the page.</p>
-      </div>
-    );
-  }
-
+export default function AboutSection({ data }: AboutSectionProps) {
   const { about, personal } = data;
 
   const profileDetails = [
@@ -32,11 +17,11 @@ export default function About() {
     { icon: Mail, label: "Email", value: personal.email },
     { icon: Phone, label: "Phone", value: personal.phone },
     { icon: MapPin, label: "Location", value: personal.location },
-    { icon: Calendar, label: "Available", value: personal.availability},
+    { icon: Calendar, label: "Available", value: personal.availability },
   ];
 
   return (
-    <div className="relative min-h-screen py-16 sm:py-24">
+    <section id="about" className="relative scroll-mt-20 py-20 lg:py-28 overflow-hidden">
       {/* Background Decor */}
       <div className="absolute top-0 left-0 -z-10 h-[400px] w-[400px] rounded-full bg-primary/5 blur-3xl"></div>
 
@@ -54,7 +39,7 @@ export default function About() {
 
         {/* Content Grid */}
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-start">
-
+          
           {/* Left Side: Photo & Quick Info Cards */}
           <div className="lg:col-span-5 space-y-6">
             <div className="relative h-[360px] w-full overflow-hidden rounded-3xl border border-card-border bg-white shadow-lg dark:bg-slate-800 animate-scale-in delay-150">
@@ -101,21 +86,21 @@ export default function About() {
             {/* Details List */}
             <div className="border-t border-card-border pt-8 animate-fade-in-up delay-300">
               <h4 className="text-lg font-bold text-foreground mb-6">Profile Details</h4>
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {profileDetails.map((detail, index) => {
                   const Icon = detail.icon;
                   const delayClass = `delay-${(index + 1) * 100}`;
                   return (
                     <div
                       key={index}
-                      className={`flex items-center gap-4 p-3 rounded-2xl border border-card-border/60 hover:border-primary/40 transition-colors bg-subtle-bg/30 animate-fade-in-up ${delayClass}`}
+                      className={`flex items-center gap-4 p-3.5 rounded-2xl border border-card-border/70 hover:border-primary/40 transition-colors bg-subtle-bg/30 animate-fade-in-up ${delayClass}`}
                     >
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-light text-primary dark:bg-primary/10">
                         <Icon className="h-5 w-5" />
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <div className="text-xs text-accent-gray font-medium">{detail.label}</div>
-                        <div className="text-sm font-semibold text-foreground">{detail.value}</div>
+                        <div className="text-sm font-semibold text-foreground truncate">{detail.value}</div>
                       </div>
                     </div>
                   );
@@ -126,6 +111,6 @@ export default function About() {
 
         </div>
       </div>
-    </div>
+    </section>
   );
 }

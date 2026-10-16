@@ -59,13 +59,17 @@ export interface PortfolioData {
     email: string;
     phone: string;
     address: string;
+    currentLocation?: string;
+    permanentAddress?: string;
     socials: {
-      github: string;
-      linkedin: string;
-      twitter: string;
-      facebook: string;
-      dribbble: string;
-      instagram: string;
+      github?: string;
+      linkedin?: string;
+      twitter?: string;
+      facebook?: string;
+      dribbble?: string;
+      instagram?: string;
+      portfolio?: string;
+      netlify?: string;
     };
   };
 }

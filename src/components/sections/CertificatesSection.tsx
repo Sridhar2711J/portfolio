@@ -1,32 +1,17 @@
 "use client";
 
-import { usePortfolioData } from "@/hooks/usePortfolioData";
-import { Award, Calendar, ExternalLink, ShieldCheck } from "lucide-react";
+import { PortfolioData } from "@/hooks/usePortfolioData";
+import { Calendar, ExternalLink, ShieldCheck } from "lucide-react";
 
-export default function Certificates() {
-  const { data, loading, error } = usePortfolioData();
+interface CertificatesSectionProps {
+  data: PortfolioData;
+}
 
-  if (loading) {
-    return (
-      <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
-      </div>
-    );
-  }
-
-  if (error || !data) {
-    return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 text-center px-4">
-        <h2 className="text-2xl font-bold text-red-500">Error Loading Data</h2>
-        <p className="text-accent-gray">Please try reloading the page.</p>
-      </div>
-    );
-  }
-
+export default function CertificatesSection({ data }: CertificatesSectionProps) {
   const { certificates } = data;
 
   return (
-    <div className="relative min-h-screen py-16 sm:py-24">
+    <section id="certificates" className="relative scroll-mt-20 py-20 lg:py-28 overflow-hidden">
       {/* Background Decor */}
       <div className="absolute top-1/3 left-0 -z-10 h-[300px] w-[300px] rounded-full bg-primary/5 blur-3xl"></div>
 
@@ -49,7 +34,7 @@ export default function Certificates() {
         {/* Certificates Grid */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {certificates.map((cert, index) => {
-            const delayClass = `delay-${(index + 1) * 100}`;
+            const delayClass = `delay-${((index % 6) + 1) * 100}`;
             return (
               <div
                 key={cert.id}
@@ -88,6 +73,6 @@ export default function Certificates() {
         </div>
 
       </div>
-    </div>
+    </section>
   );
 }
