@@ -7,7 +7,7 @@
     "email": "jayaramansridhar27@gmail.com",
     "phone": "+91 9655367838",
     "location": "Chennai, Tamil Nadu, India",
-    "availability": "Available Immediately",
+    "availability": "Currently Working",
     "socials": {
       "github": "https://github.com/Sridhar2711J",
       "linkedin": "https://linkedin.com/in/sridhar-jayaraman",
@@ -50,6 +50,7 @@
     { "name": "MongoDB", "percentage": 82, "category": "Databases" },
     { "name": "MySQL", "percentage": 85, "category": "Databases" },
     { "name": "SQL", "percentage": 82, "category": "Databases" },
+    { "name": "PostgreSQL", "percentage": 70, "category": "Databases" },
     { "name": "RESTful APIs", "percentage": 85, "category": "Backend" },
     { "name": "Adobe Photoshop", "percentage": 75, "category": "Design Tools" },
     { "name": "Microsoft Office", "percentage": 80, "category": "Tools" }
@@ -62,6 +63,13 @@
         "company": "Jayam Web Solutions Pvt Ltd",
         "duration": "Sep 2025 - Oct 2026",
         "description": "Designed and developed high-performance web applications using React.js, Next.js, TypeScript, JavaScript, Node.js, and Express.js. Wrote clean, efficient, and testable code, integrated RESTful APIs, optimized performance and stability, supported software releases, and collaborated through code reviews to deliver scalable, high-quality solutions."
+      },
+        {
+        "id": "exp-2",
+        "role": "Software Developer (Node.js Developer)",
+        "company": "iAgami Technologies Private Limited",
+        "duration": "Nov 2026 – Present",
+        "description": "Developing and maintaining backend applications using Node.js, Express.js, JavaScript, and PostgreSQL. Building and integrating RESTful APIs, implementing business logic, managing database operations, and developing server-side functionalities. Focused on writing clean, reusable, and efficient code while ensuring application performance, scalability, and reliability."
       }
     ],
     "internships": [
